@@ -10,6 +10,7 @@ with persistent atomic checkpointing, deduplication, and graceful error recovery
 import datetime
 import json
 import logging
+import ntpath
 import os
 import socket
 import sys
@@ -149,11 +150,13 @@ def normalize_sysmon_event(event_data: Dict[str, Any]) -> Dict[str, Any]:
     normalized_event_id = EVENT_ID_MAP.get(eid, f"SYSMON_EVENT_{eid}")
 
     # Process names
+    # Sysmon reports Windows paths. Use Windows path rules on every OS so
+    # normalization gives the same process name on Linux and Windows.
     image = event_data.get("Image") or ""
-    process_name = os.path.basename(image) if image else None
+    process_name = ntpath.basename(image) if image else None
 
     parent_image = event_data.get("ParentImage") or ""
-    parent_process_name = os.path.basename(parent_image) if parent_image else None
+    parent_process_name = ntpath.basename(parent_image) if parent_image else None
 
     cmdline = event_data.get("CommandLine") or None
     user = event_data.get("User") or None
