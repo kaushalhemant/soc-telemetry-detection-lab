@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOC Analyst Workstation | Telemetry &amp; Detection Console</title>
-  <link rel="stylesheet" href="/static/css/style.css?v=1.1.1">
+  <link rel="stylesheet" href="/static/css/style.css?v=1.2.4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
   <!-- Header Bar -->
@@ -25,7 +25,7 @@
         <span class="status-text">Engine Streaming</span>
       </div>
       <div class="badge" id="agent-status-badge">Endpoints: <strong id="devices-count-badge">1 Live</strong></div>
-      <div class="badge" id="current-client-badge" style="border-color: #388bfd; color: #58a6ff;">This Device: <strong id="my-device-name">Acquiring...</strong></div>
+      <div class="badge badge-info" id="current-client-badge">This Device: <strong id="my-device-name">Acquiring...</strong></div>
       <div class="badge">Rules: <strong id="rules-count-badge">16 Loaded</strong></div>
       <button class="btn-sm btn-warning" onclick="openManualModal()" aria-haspopup="dialog"><i data-lucide="book-open"></i> Lab User Manual &amp; Guide</button>
       <button class="btn-sm btn-primary" id="mode-toggle-btn" onclick="toggleEngineMode()">Mode: Live Production Ingest</button>
@@ -85,7 +85,7 @@
     <section class="demo-card" aria-labelledby="demo-card-title">
       <div class="val-header">
         <div>
-          <div class="val-title" id="demo-card-title" style="color: #58a6ff;">
+          <div class="val-title" id="demo-card-title">
             <i data-lucide="target"></i> Master Presentation Demonstration (1-Click Workflow)
           </div>
           <div class="val-subtitle">
@@ -259,7 +259,7 @@
        ========================================================================= -->
   <main id="view-workflow-explore" class="workflow-pane" role="tabpanel" aria-labelledby="tab-workflow-explore">
     <!-- Sub-tab Navigation for Exploration -->
-    <nav class="view-tab-bar" style="background-color: #101827; border-bottom: 1px solid var(--border-color);" aria-label="Explore Subtabs">
+    <nav class="view-tab-bar" aria-label="Explore Subtabs">
       <button class="view-tab-btn active" id="subtab-explore-rules" onclick="switchExploreTab('rules')">
         <i data-lucide="scroll-text"></i> SIGMA Rules Catalog (<span id="explore-rules-badge">16 Rules</span>)
       </button>
@@ -303,7 +303,7 @@
               <textarea id="burp-xml-input" placeholder="Paste Burp Suite XML content (<items><item>...</item></items>) here..." class="input-field" style="height: 140px; font-family: var(--font-mono); font-size: 11px;"></textarea>
               <div style="display: flex; gap: 8px; align-items: center;">
                 <button class="btn btn-warning" onclick="importBurpXmlLogs()">Ingest Burp Proxy Traffic</button>
-                <div id="burp-import-status" style="font-family: var(--font-mono); font-size: 11px; color: #3fb950;"></div>
+                <div id="burp-import-status" style="font-family: var(--font-mono); font-size: 11px; color: #42be65;"></div>
               </div>
             </div>
           </div>
@@ -401,12 +401,12 @@
           </div>
           <div class="detail-cell">
             <span class="cell-label">Detection Latency</span>
-            <span class="cell-val mono" id="modal-latency-badge" style="color: #38bdf8;">N/A</span>
+            <span class="cell-val mono" id="modal-latency-badge" style="color: #78a9ff;">N/A</span>
           </div>
         </div>
 
         <div class="section-title">Detection Rule Trigger Rationale</div>
-        <div id="modal-trigger-rationale" style="font-family: var(--font-mono); font-size: 11px; background: #090d13; padding: 10px; border-radius: 4px; border: 1px solid var(--border-color); color: #79c0ff; line-height: 1.4;">Rule matched telemetry pattern.</div>
+        <div id="modal-trigger-rationale" style="font-family: var(--font-mono); font-size: 11px; background: #0d0d0d; padding: 10px; border-radius: 4px; border: 1px solid var(--border-color); color: #78a9ff; line-height: 1.4;">Rule matched telemetry pattern.</div>
 
         <div class="section-title" style="margin-top: 6px;">Forensic Confidence Assessment</div>
         <div id="modal-confidence-assessment" style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">Signature match against detection rule. Corroborating host evidence required.</div>
@@ -463,7 +463,7 @@
         <button class="close-btn" onclick="closeManualModal()" aria-label="Close user manual dialog">&times;</button>
       </div>
       <div class="modal-body">
-        <nav class="view-tab-bar" style="background: transparent; padding: 0; border-bottom: 1px solid var(--border-color);" aria-label="Manual Sections">
+        <nav class="view-tab-bar" aria-label="Manual Sections">
           <button class="view-tab-btn active" id="mtab-quickstart" onclick="switchManualTab('quickstart')"><i data-lucide="rocket"></i> 1. Quickstart Guide</button>
           <button class="view-tab-btn" id="mtab-threats" onclick="switchManualTab('threats')"><i data-lucide="shield"></i> 2. Threat Simulators</button>
           <button class="view-tab-btn" id="mtab-triage" onclick="switchManualTab('triage')"><i data-lucide="search"></i> 3. Incident Triage &amp; Reports</button>
@@ -481,15 +481,15 @@
           <div class="section-title">3 Operating Workflows</div>
           <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; font-size: 12px; display: flex; flex-direction: column; gap: 10px;">
             <div>
-              <strong style="color: #38bdf8;">Workflow 1: Run Detection Test</strong><br/>
+              <strong style="color: #78a9ff;">Workflow 1: Run Detection Test</strong><br/>
               <span style="color: var(--text-muted);">Execute the 13-scenario deterministic validation suite or fire individual simulated attack vectors to evaluate engine precision, recall, and detection latency against ground truth.</span>
             </div>
             <div>
-              <strong style="color: #3fb950;">Workflow 2: Investigate Alerts</strong><br/>
+              <strong style="color: #42be65;">Workflow 2: Investigate Alerts</strong><br/>
               <span style="color: var(--text-muted);">Search, filter, and triage detected incidents by severity, status, or telemetry source (simulated vs live vs replayed). Open alert details to review raw log evidence and add notes.</span>
             </div>
             <div>
-              <strong style="color: #fbbf24;">Workflow 3: Explore Rules &amp; Integrations</strong><br/>
+              <strong style="color: #f1c21b;">Workflow 3: Explore Rules &amp; Integrations</strong><br/>
               <span style="color: var(--text-muted);">Review SIGMA rule definitions, hot-reload rules from disk, inspect connected endpoint agents, or paste Burp Suite XML proxy logs.</span>
             </div>
           </div>
@@ -500,27 +500,27 @@
           <div class="section-title">11 Pre-Packaged Threat Vector Simulators</div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px;">
             <div style="background: var(--card-bg); padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);">
-              <strong style="color: #f85149;">SSH Brute Force (T1110.001)</strong><br/>
+              <strong style="color: #ff8389;">SSH Brute Force (T1110.001)</strong><br/>
               Simulates high-rate failed authentication attempts against sshd.
             </div>
             <div style="background: var(--card-bg); padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);">
-              <strong style="color: #f85149;">Webshell Execution (T1059.004)</strong><br/>
+              <strong style="color: #ff8389;">Webshell Execution (T1059.004)</strong><br/>
               Detects web server processes executing unauthorized interactive shells.
             </div>
             <div style="background: var(--card-bg); padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);">
-              <strong style="color: #f85149;">Privilege Escalation (T1548.001)</strong><br/>
+              <strong style="color: #ff8389;">Privilege Escalation (T1548.001)</strong><br/>
               Detects unauthorized SUID binary execution and root shell elevation.
             </div>
             <div style="background: var(--card-bg); padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);">
-              <strong style="color: #f85149;">Process Hollowing (T1055.012)</strong><br/>
+              <strong style="color: #ff8389;">Process Hollowing (T1055.012)</strong><br/>
               Detects memory unmapping and code injection into suspended processes.
             </div>
             <div style="background: var(--card-bg); padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);">
-              <strong style="color: #f85149;">BYOVD Kernel Tampering (T1068)</strong><br/>
+              <strong style="color: #ff8389;">BYOVD Kernel Tampering (T1068)</strong><br/>
               Detects vulnerable signed kernel drivers loaded to disable security sensors.
             </div>
             <div style="background: var(--card-bg); padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);">
-              <strong style="color: #f85149;">LSASS Memory Dump (T1003.001)</strong><br/>
+              <strong style="color: #ff8389;">LSASS Memory Dump (T1003.001)</strong><br/>
               Detects credential extraction targeting <code>lsass.exe</code> via <code>comsvcs.dll</code>.
             </div>
           </div>
