@@ -7,6 +7,8 @@
 [![Tests Passing](https://img.shields.io/badge/Tests-55%20Passed-3fb950.svg)](tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+**Live dashboard:** [soc-telemetry-detection-lab.vercel.app](https://soc-telemetry-detection-lab.vercel.app)
+
 > **A real-time SOC detection engineering lab that ingests host, network, and proxy telemetry, evaluates multi-stage cyber attacks using SIGMA YAML rules and sliding temporal windows, and provides honest benchmark metrics, forensic packet exports, and SIEM query translations (Splunk SPL / Elastic KQL).**
 
 ---
