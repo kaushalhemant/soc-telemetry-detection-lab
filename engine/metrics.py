@@ -1,7 +1,7 @@
-import time
 from datetime import datetime, timezone
-from typing import Dict, Any, List, Optional
-from generator.models import LogEvent, DetectionAlert
+from typing import Any, Dict, List, Optional
+
+from generator.models import DetectionAlert, LogEvent
 
 
 def parse_iso_timestamp(ts_str: Optional[str]) -> Optional[datetime]:

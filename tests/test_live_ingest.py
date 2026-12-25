@@ -1,26 +1,25 @@
-import pytest
 import os
 import sys
-import datetime
 
 # Ensure project root is in python path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from agent.collector import EndpointCollectorAgent
+from generator.models import ScenarioType
 from web.server import (
-    ingest_live_telemetry,
+    ClientDeviceRegisterRequest,
+    ClientTelemetryBatchRequest,
+    IngestBatchRequest,
+    SimulationRequest,
     export_incident_report,
     get_agent_status,
     get_monitored_devices,
-    register_client_device,
     ingest_client_telemetry,
-    IngestBatchRequest,
-    ClientDeviceRegisterRequest,
-    ClientTelemetryBatchRequest,
+    ingest_live_telemetry,
+    register_client_device,
     trigger_simulation,
-    SimulationRequest
 )
-from generator.models import ScenarioType
-from agent.collector import EndpointCollectorAgent
+
 
 def test_live_ingest_api_and_report_export():
     # 1. Test Ingestion API endpoint function directly
@@ -67,7 +66,6 @@ def test_live_ingest_api_and_report_export():
     assert trigger_res["status"] == "success"
 
     # 4. Test Incident Report Export endpoint function
-    from engine.detection_engine import DetectionEngine
     from web.server import detection_engine
     alerts = detection_engine.alert_manager.get_all_alerts(10)
     assert len(alerts) > 0
@@ -123,7 +121,7 @@ def test_client_device_registration_and_telemetry():
 def test_collector_agent_instantiation_and_device_acquisition():
     agent = EndpointCollectorAgent(server_url="http://127.0.0.1:8000", agent_id="unit-test-agent")
     assert agent.agent_id == "unit-test-agent"
-    
+
     # Test device hardware acquisition
     details = agent.acquire_device_details()
     assert "hostname" in details

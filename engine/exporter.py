@@ -1,5 +1,7 @@
-from typing import Dict, Any, List
+from typing import Any, Dict, List
+
 from .rule_parser import Rule
+
 
 class SigmaExporter:
     """
@@ -14,7 +16,7 @@ class SigmaExporter:
         """Compiles a Rule into Splunk SPL syntax."""
         index = "index=security"
         log_type = f'log_type="{rule.log_type}"' if rule.log_type else ""
-        
+
         selection_parts = []
         for k, v in rule.selection.items():
             if isinstance(v, list):
@@ -22,14 +24,14 @@ class SigmaExporter:
                 selection_parts.append(f'({or_vals})')
             else:
                 selection_parts.append(f'{k}="{v}"')
-        
+
         sel_query = " AND ".join(selection_parts)
         base_query = f"{index} {log_type} {sel_query}".strip()
-        
+
         if rule.threshold_count > 1:
             group_field = rule.threshold_group_by or "source_ip"
             base_query += f' | stats count by {group_field} | where count >= {rule.threshold_count}'
-            
+
         return base_query
 
     @staticmethod
@@ -38,14 +40,14 @@ class SigmaExporter:
         terms = []
         if rule.log_type:
             terms.append(f'log_type: "{rule.log_type}"')
-            
+
         for k, v in rule.selection.items():
             if isinstance(v, list):
                 or_vals = " OR ".join([f'{k}: "{val}"' for val in v])
                 terms.append(f'({or_vals})')
             else:
                 terms.append(f'{k}: "{v}"')
-                
+
         kql = " AND ".join(terms)
         return kql
 

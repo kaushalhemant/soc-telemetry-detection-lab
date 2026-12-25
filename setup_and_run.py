@@ -4,13 +4,14 @@ SOC Telemetry Detection Lab - One-Command Local Quickstart Launcher
 Automatically boots the SOC Detection Server, starts autonomous host endpoint telemetry monitoring,
 and opens the live analyst workstation in your browser.
 """
-import sys
-import subprocess
+import importlib.util
 import os
-import webbrowser
-import time
-import threading
 import socket
+import subprocess
+import sys
+import threading
+import time
+import webbrowser
 
 if sys.platform == "win32":
     try:
@@ -21,19 +22,16 @@ if sys.platform == "win32":
 
 def check_dependencies():
     print("[*] Checking Python dependencies...")
-    try:
-        import fastapi
-        import uvicorn
-        import yaml
-        import pydantic
-        import psutil
+    required = ("fastapi", "uvicorn", "yaml", "pydantic", "psutil")
+    missing = [name for name in required if importlib.util.find_spec(name) is None]
+    if not missing:
         print("[+] Dependencies verified successfully (FastAPI, Uvicorn, PyYAML, Pydantic, psutil).")
-    except ImportError:
-        print("[!] Missing requirements. Installing from requirements.txt...")
-        try:
-            subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
-        except Exception:
-            subprocess.check_call(["uv", "pip", "install", "-r", "requirements.txt", "--python", sys.executable])
+        return
+    print(f"[!] Missing requirements ({', '.join(missing)}). Installing from requirements.txt...")
+    try:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
+    except Exception:
+        subprocess.check_call(["uv", "pip", "install", "-r", "requirements.txt", "--python", sys.executable])
 
 def start_embedded_endpoint_collector(server_url: str):
     """Starts the local host endpoint collector in a daemon background worker."""
@@ -50,7 +48,7 @@ def main():
     print("=" * 70)
     print("      🛡️  SOC TELEMETRY DETECTION LAB - ALWAYS LIVE ENGINE  🛡️")
     print("=" * 70)
-    
+
     check_dependencies()
 
     host = "0.0.0.0"

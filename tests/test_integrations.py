@@ -1,13 +1,21 @@
 import os
 import sys
-import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from engine.pcap_analyzer import PcapAnalyzer
 from engine.burp_integrator import BurpIntegrator
-from web.server import export_wireshark_pcap, export_burp_repeater_request, ingest_burp_proxy_xml, BurpIngestRequest, trigger_simulation, SimulationRequest, reload_rules_endpoint
+from engine.pcap_analyzer import PcapAnalyzer
 from generator.models import ScenarioType
+from web.server import (
+    BurpIngestRequest,
+    SimulationRequest,
+    export_burp_repeater_request,
+    export_wireshark_pcap,
+    ingest_burp_proxy_xml,
+    reload_rules_endpoint,
+    trigger_simulation,
+)
+
 
 def test_pcap_generation():
     alert_dict = {
@@ -64,7 +72,7 @@ def test_burp_xml_parsing():
 def test_integration_api_endpoints():
     # 1. Trigger simulation to ensure an alert exists
     trigger_simulation(SimulationRequest(scenario=ScenarioType.DATA_EXFILTRATION))
-    
+
     from web.server import detection_engine
     alerts = detection_engine.alert_manager.get_all_alerts(10)
     assert len(alerts) > 0

@@ -7,4 +7,3 @@ for p in [ROOT_DIR, os.getcwd()]:
     if p and p not in sys.path:
         sys.path.insert(0, p)
 
-from web.server import app

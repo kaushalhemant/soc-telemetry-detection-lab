@@ -1,8 +1,11 @@
-import os
 import glob
+import os
+from typing import Any, Dict, List, Optional
+
 import yaml
-from typing import Dict, Any, List, Optional
+
 from generator.models import LogEvent, SeverityLevel
+
 
 class Rule:
     """
@@ -15,11 +18,11 @@ class Rule:
         self.status: str = raw_data.get("status", "experimental")
         self.severity: SeverityLevel = SeverityLevel(raw_data.get("severity", "MEDIUM").upper())
         self.log_type: str = raw_data.get("log_source", {}).get("log_type", "")
-        
+
         self.detection: Dict[str, Any] = raw_data.get("detection", {})
         self.selection: Dict[str, Any] = self.detection.get("selection", {})
         self.time_window_seconds: int = self.detection.get("time_window_seconds", 60)
-        
+
         # Threshold logic
         threshold_cfg = self.detection.get("threshold", {})
         self.threshold_count: int = threshold_cfg.get("count", 1)
@@ -30,7 +33,7 @@ class Rule:
         self.mitre_tactic: str = tags.get("mitre_tactic", "Initial Access")
         self.mitre_technique_id: str = tags.get("mitre_technique_id", "T1000")
         self.mitre_technique_name: str = tags.get("mitre_technique_name", "General Technique")
-        
+
         self.remediation: List[str] = raw_data.get("remediation", [])
         self.raw_dict = raw_data
 
@@ -47,7 +50,7 @@ class Rule:
             actual_value = self._extract_field(event, key)
             if actual_value is None and hasattr(event, "details"):
                 actual_value = event.details.get(key)
-            
+
             if isinstance(expected_value, list):
                 if isinstance(actual_value, str):
                     if actual_value.lower() not in [str(x).lower() for x in expected_value]:

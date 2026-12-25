@@ -4,17 +4,15 @@ SOC Telemetry Detection Lab - Live Endpoint Telemetry Bridge & CLI Forwarder
 Connects your local machine (processes, network connections, hardware specs)
 directly to the central SOC Detection Engine for real-time telemetry streaming and threat monitoring.
 """
+import argparse
+import json
 import os
+import socket
+import subprocess
 import sys
 import time
-import argparse
-import socket
-import urllib.request
 import urllib.parse
-import json
-import subprocess
-import threading
-from typing import Optional
+import urllib.request
 
 # Set UTF-8 encoding on Windows console
 if sys.platform == "win32":
@@ -90,7 +88,7 @@ def query_server_status(server_url: str):
         print(f"Total Alerts     : {metrics.get('total_alerts_generated', 0)}")
         print(f"MTTD (Detection) : {metrics.get('mean_time_to_detect_ms', 0)} ms")
         print(f"Active Devices   : {devices_data.get('active_devices_count', 0)}")
-        
+
         print("\n--- [ MONITORED ENDPOINTS ] ---")
         for dev in devices_data.get("devices", []):
             print(f" - [{dev.get('status', 'ONLINE')}] {dev.get('hostname')} | {dev.get('device_type')} | {dev.get('ip_address')} | {dev.get('os')}")

@@ -4,7 +4,7 @@ Produces reproducible Markdown, HTML, and JSON demonstration audit reports
 based on evaluated ground-truth metrics and detection evidence.
 """
 from datetime import datetime, timezone
-from typing import Dict, Any, List, Optional
+from typing import Any, Dict, List, Optional
 
 
 def generate_markdown_report(
@@ -15,17 +15,17 @@ def generate_markdown_report(
 ) -> str:
     """Generates a comprehensive Markdown audit report of the SOC detection run."""
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-    
+
     tp = metrics.get("true_positives", 0)
     fp = metrics.get("false_positives", 0)
     fn = metrics.get("false_negatives", 0)
     tn = metrics.get("true_negatives", 0)
-    
+
     prec_str = f"{metrics['precision_pct']:.1f}%" if metrics.get("precision_pct") is not None else "N/A (insufficient data)"
     rec_str = f"{metrics['recall_pct']:.1f}%" if metrics.get("recall_pct") is not None else "N/A (insufficient data)"
     fpr_str = f"{metrics['false_positive_rate_pct']:.2f}%" if metrics.get("false_positive_rate_pct") is not None else "N/A (insufficient data)"
     mttd_str = f"{metrics['mttd_ms']:.1f} ms" if metrics.get("mttd_ms") is not None else "N/A (insufficient data)"
-    
+
     prec_denom = metrics.get("precision_denominator", 0)
     rec_denom = metrics.get("recall_denominator", 0)
     fpr_denom = metrics.get("fpr_denominator", 0)
@@ -176,15 +176,14 @@ def generate_html_report(
     run_context: Optional[Dict[str, Any]] = None
 ) -> str:
     """Generates a standalone, presentation-ready HTML audit report with dark-mode SOC styling."""
-    md_content = generate_markdown_report(metrics, alerts, rules, run_context)
-    
+
     # Generate clean HTML presentation document
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     tp = metrics.get("true_positives", 0)
     fp = metrics.get("false_positives", 0)
     fn = metrics.get("false_negatives", 0)
     tn = metrics.get("true_negatives", 0)
-    
+
     prec_str = f"{metrics['precision_pct']:.1f}%" if metrics.get("precision_pct") is not None else "N/A"
     rec_str = f"{metrics['recall_pct']:.1f}%" if metrics.get("recall_pct") is not None else "N/A"
     fpr_str = f"{metrics['false_positive_rate_pct']:.2f}%" if metrics.get("false_positive_rate_pct") is not None else "N/A"
@@ -257,7 +256,7 @@ def generate_html_report(
     <button class="print-btn" onclick="window.print()">🖨️ Print to PDF</button>
     <h1>🛡️ SOC Telemetry Detection Lab - Demonstration Report</h1>
     <p><strong>Generated:</strong> {now_str} &bull; <strong>Engine Version:</strong> v1.0.0 &bull; <strong>Session ID:</strong> DEMO-AUDIT</p>
-    
+
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-val">{prec_str}</div>

@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a detection rule, metric, exporter, or dashboard change.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Explain the SOC or detection engineering need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the rule, feature, or behavior you want.
+    validations:
+      required: true
+  - type: input
+    id: attack
+    attributes:
+      label: MITRE ATT&CK technique (if relevant)
+      placeholder: "T1110.001"
+  - type: textarea
+    id: tests
+    attributes:
+      label: How should it be tested?
+      description: Name true-positive and false-positive scenarios if this is a detection rule.

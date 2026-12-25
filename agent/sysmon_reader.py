@@ -7,16 +7,16 @@ Collects and normalizes Event IDs 1, 3, 5, and 22 into standardized LogEvent pay
 with persistent atomic checkpointing, deduplication, and graceful error recovery.
 """
 
-import os
-import sys
-import json
-import uuid
-import socket
-import logging
 import datetime
+import json
+import logging
+import os
+import socket
+import sys
+import uuid
 import xml.etree.ElementTree as ET
 from collections import deque
-from typing import List, Dict, Any, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger("SysmonReader")
 if not logger.handlers:

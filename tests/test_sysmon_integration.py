@@ -1,27 +1,23 @@
+import json
 import os
 import sys
-import json
-import pytest
-import datetime
-from unittest.mock import MagicMock, patch
 
 # Ensure project root is in path
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from generator.models import LogEvent, LogType, SeverityLevel
-from engine.detection_engine import DetectionEngine
-from web.server import ingest_live_telemetry, IngestBatchRequest, resolve_log_type
-from agent.sysmon_reader import (
-    SysmonReader,
-    SysmonCheckpointManager,
-    parse_sysmon_xml,
-    normalize_sysmon_event,
-    SYSMON_CHANNEL
-)
 from agent.collector import EndpointCollectorAgent
-
+from agent.sysmon_reader import (
+    SYSMON_CHANNEL,
+    SysmonCheckpointManager,
+    SysmonReader,
+    normalize_sysmon_event,
+    parse_sysmon_xml,
+)
+from engine.detection_engine import DetectionEngine
+from generator.models import LogEvent, LogType, SeverityLevel
+from web.server import IngestBatchRequest, ingest_live_telemetry, resolve_log_type
 
 # --- SAMPLE SYSMON XML FIXTURES ---
 

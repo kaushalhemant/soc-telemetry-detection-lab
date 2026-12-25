@@ -1,14 +1,13 @@
 import os
 import sys
-import pytest
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from generator.models import LogEvent, LogType, DetectionAlert, SeverityLevel, TriageStatus
-from engine.metrics import MetricsEngine, calculate_latency_ms, parse_iso_timestamp
 from engine.detection_validator import DetectionValidator
-from web.server import run_detection_validation, app
+from engine.metrics import MetricsEngine, calculate_latency_ms, parse_iso_timestamp
+from generator.models import DetectionAlert, LogEvent, LogType, SeverityLevel, TriageStatus
+from web.server import run_detection_validation
 
 
 def make_test_event(

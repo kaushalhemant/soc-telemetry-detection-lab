@@ -1,8 +1,9 @@
-import uuid
 import random
 import time
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
+
 from .models import LogEvent, LogType
 
 # Common pools for simulation realism
@@ -51,7 +52,7 @@ def generate_brute_force_scenario(
     events: List[LogEvent] = []
     attacker_ip = source_ip or random.choice(ATTACKER_IPS)
     base_time = datetime.now(timezone.utc) - timedelta(seconds=(num_failures * 1.2 + 2.0))
-    
+
     # 1. Generate N failed attempts in rapid succession
     for i in range(num_failures):
         offset = i * 1.0
@@ -59,7 +60,7 @@ def generate_brute_force_scenario(
         sys_ts = get_syslog_timestamp(offset_seconds=offset, base_time=base_time)
         port = 49000 + random.randint(100, 999)
         raw_msg = f"{sys_ts} {hostname} sshd[{1200 + i}]: Failed password for invalid user {target_user} from {attacker_ip} port {port} ssh2"
-        
+
         event = LogEvent(
             id=str(uuid.uuid4()),
             timestamp=ts,
@@ -90,7 +91,7 @@ def generate_brute_force_scenario(
         sys_ts = get_syslog_timestamp(offset_seconds=offset, base_time=base_time)
         port = 50122
         raw_msg = f"{sys_ts} {hostname} sshd[{1200 + num_failures}]: Accepted password for user {target_user} from {attacker_ip} port {port} ssh2"
-        
+
         event = LogEvent(
             id=str(uuid.uuid4()),
             timestamp=ts,
@@ -267,7 +268,7 @@ def generate_persistence_scenario(
     ts = get_iso_timestamp(offset_seconds=0.0, base_time=base_time)
     sys_ts = get_syslog_timestamp(offset_seconds=0.0, base_time=base_time)
     raw_msg = f"{sys_ts} {hostname} crontab[4201]: (root) BEGIN EDIT (root)"
-    
+
     events.append(LogEvent(
         id=str(uuid.uuid4()),
         timestamp=ts,
@@ -301,7 +302,7 @@ def generate_lateral_movement_scenario(
     sys_ts = get_syslog_timestamp(offset_seconds=0.0, base_time=base_time)
     attacker_ip = "10.0.4.150"
     raw_msg = f"{sys_ts} {hostname} sshd[3102]: Accepted publickey for root from {attacker_ip} port 54102 ssh2 (remote command: wsmprovhost / psexec)"
-    
+
     events.append(LogEvent(
         id=str(uuid.uuid4()),
         timestamp=ts,
@@ -342,7 +343,7 @@ def generate_data_exfiltration_scenario(
     destination_ip = "185.220.101.5"
     domain_query = "stage1.exfil.c2.attacker.com"
     raw_msg = f"type=SYSCALL msg=audit({int(time.time())}.910:601): syscall=59 exe=\"/usr/bin/nslookup\" key=\"dns_exfil\" query=\"{domain_query}\""
-    
+
     events.append(LogEvent(
         id=str(uuid.uuid4()),
         timestamp=ts,
@@ -380,7 +381,7 @@ def generate_defense_evasion_scenario(
     base_time = datetime.now(timezone.utc) - timedelta(seconds=3.0)
     ts = get_iso_timestamp(offset_seconds=0.0, base_time=base_time)
     raw_msg = f"type=SYSCALL msg=audit({int(time.time())}.102:701): syscall=87 exe=\"/bin/rm\" key=\"log_clearing\" target=\"/var/log/auth.log\""
-    
+
     events.append(LogEvent(
         id=str(uuid.uuid4()),
         timestamp=ts,
@@ -417,7 +418,7 @@ def generate_process_hollowing_scenario(
     base_time = datetime.now(timezone.utc) - timedelta(seconds=3.0)
     ts = get_iso_timestamp(offset_seconds=0.0, base_time=base_time)
     raw_msg = f"type=SYSCALL msg=audit({int(time.time())}.301:801): syscall=59 exe=\"C:\\Users\\AppData\\Local\\Temp\\svchost.exe\" key=\"exec\" target=\"svchost.exe\" NtUnmapViewOfSection"
-    
+
     events.append(LogEvent(
         id=str(uuid.uuid4()),
         timestamp=ts,
@@ -456,7 +457,7 @@ def generate_kernel_driver_tampering_scenario(
     ts = get_iso_timestamp(offset_seconds=0.0, base_time=base_time)
     sys_ts = get_syslog_timestamp(offset_seconds=0.0, base_time=base_time)
     raw_msg = f"{sys_ts} {hostname} kernel: [DRIVER_LOAD] Loading signed vulnerable kernel driver RTCore64.sys (Micro-Star International) - EDR callback modification attempt"
-    
+
     events.append(LogEvent(
         id=str(uuid.uuid4()),
         timestamp=ts,
@@ -493,7 +494,7 @@ def generate_kerberoasting_scenario(
     ts = get_iso_timestamp(offset_seconds=0.0, base_time=base_time)
     sys_ts = get_syslog_timestamp(offset_seconds=0.0, base_time=base_time)
     raw_msg = f"{sys_ts} {hostname} krb5kdc: TGS_REQ: GetUserSPNs request for MSSQLSvc/sql01.corp.local Ticket Encryption: RC4-HMAC (0x17) Kerberoast attempt"
-    
+
     events.append(LogEvent(
         id=str(uuid.uuid4()),
         timestamp=ts,
@@ -529,7 +530,7 @@ def generate_lsass_dump_scenario(
     base_time = datetime.now(timezone.utc) - timedelta(seconds=3.0)
     ts = get_iso_timestamp(offset_seconds=0.0, base_time=base_time)
     raw_msg = f"type=SYSCALL msg=audit({int(time.time())}.990:901): syscall=59 exe=\"C:\\Windows\\System32\\rundll32.exe\" key=\"exec\" target=\"lsass.exe\" MiniDump"
-    
+
     events.append(LogEvent(
         id=str(uuid.uuid4()),
         timestamp=ts,
@@ -570,7 +571,7 @@ def generate_baseline_traffic(
         sys_ts = get_syslog_timestamp(offset_seconds=offset, base_time=base_time)
         user = random.choice(["alice", "bob", "service-acct", "developer", "ops"])
         ip = random.choice(NORMAL_IPS)
-        
+
         if i % 2 == 0:
             # Normal HTTP GET
             raw = f'{ip} - - [{datetime.now().strftime("%d/%b/%Y:%H:%M:%S %z")}] "GET /api/v1/health HTTP/1.1" 200 128 "-" "Mozilla/5.0"'

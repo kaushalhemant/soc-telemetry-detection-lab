@@ -1,18 +1,16 @@
 import os
 import sys
-import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from web.server import (
-    run_demonstration_workflow,
-    reset_demonstration_session,
-    export_demonstration_report,
-    detection_engine
-)
-from generator.attack_simulators import generate_demonstration_dataset
 from engine.metrics import MetricsEngine
 from generator.models import LogEvent, LogType
+from web.server import (
+    detection_engine,
+    export_demonstration_report,
+    reset_demonstration_session,
+    run_demonstration_workflow,
+)
 
 
 def test_master_demo_workflow():

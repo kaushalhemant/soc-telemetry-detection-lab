@@ -1,8 +1,11 @@
 import uuid
 from datetime import datetime, timezone
-from typing import List, Dict, Any, Optional
-from generator.models import LogEvent, DetectionAlert, TriageStatus
+from typing import List, Optional
+
+from generator.models import DetectionAlert, LogEvent, TriageStatus
+
 from .rule_parser import Rule
+
 
 class AlertManager:
     """

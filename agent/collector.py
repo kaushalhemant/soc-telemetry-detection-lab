@@ -4,17 +4,17 @@ Enterprise Production Endpoint Telemetry Agent
 Collects live system process events, user activity, hardware specs, and host security metrics,
 and streams encrypted JSON telemetry batches to the SOC Detection Engine at /api/v1/ingest.
 """
+import argparse
+import datetime
+import getpass
+import json
 import os
+import platform
+import socket
 import sys
 import time
-import uuid
-import socket
-import datetime
 import urllib.request
-import json
-import platform
-import argparse
-import getpass
+import uuid
 
 if sys.platform == "win32":
     try:
@@ -162,10 +162,10 @@ class EndpointCollectorAgent:
                     pid = pinfo['pid']
                     current_pids.add(pid)
                     cmd_str = " ".join(pinfo['cmdline']) if pinfo['cmdline'] else pinfo['name']
-                    
+
                     # Detect if this is a newly spawned process or suspicious tool
                     is_new = pid not in self.seen_pids and len(self.seen_pids) > 0
-                    
+
                     event = {
                         "id": str(uuid.uuid4()),
                         "timestamp": now_iso,
@@ -190,7 +190,7 @@ class EndpointCollectorAgent:
                     events.append(event)
                 except (psutil.NoSuchProcess, psutil.AccessDenied):
                     continue
-            
+
             self.seen_pids = current_pids
         except (ImportError, Exception):
             # Fallback process sample if psutil is not installed

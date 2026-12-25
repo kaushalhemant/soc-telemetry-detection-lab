@@ -18,3 +18,15 @@ dependencies = [
 [tool.vercel]
 entrypoint = "api.index:app"
 includeFiles = ["rules/**", "web/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+exclude = [".venv", "static", "web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E402", "E501", "F541"]

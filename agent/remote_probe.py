@@ -5,15 +5,14 @@ Allows monitoring any remote device (router, server, IoT device, VM, or PC)
 from your system by probing its IP, latency, reachability, and open ports,
 and streaming telemetry into the SOC Detection Engine.
 """
-import os
+import argparse
+import datetime
+import json
+import socket
 import sys
 import time
-import socket
-import argparse
 import urllib.request
-import json
-import datetime
-from typing import List, Dict
+from typing import Dict, List
 
 if sys.platform == "win32":
     try:
@@ -47,7 +46,7 @@ class RemoteDeviceMonitor:
         self.server_url = server_url.rstrip("/")
         self.register_endpoint = f"{self.server_url}/api/v1/client-device/register"
         self.ingest_endpoint = f"{self.server_url}/api/v1/ingest"
-        
+
         # Resolve hostname or assign identifier
         if not hostname:
             try:
@@ -147,7 +146,7 @@ class RemoteDeviceMonitor:
         """Sends remote host health & network telemetry events to the SOC Detection Engine."""
         now = get_utc_now_iso()
         ports_str = ", ".join(str(p) for p in probe_result["open_ports"]) or "None (ICMP only)"
-        
+
         events = [
             {
                 "id": f"evt-{int(time.time()*1000)}",
@@ -188,7 +187,7 @@ class RemoteDeviceMonitor:
                 data=json.dumps(batch).encode("utf-8"),
                 headers={"Content-Type": "application/json"}
             )
-            with urllib.request.urlopen(req, timeout=3.0) as resp:
+            with urllib.request.urlopen(req, timeout=3.0):
                 pass
         except Exception as e:
             print(f"[!] Warning sending telemetry: {e}")
@@ -214,7 +213,7 @@ class RemoteDeviceMonitor:
                 status_icon = "🟢" if res["is_reachable"] else "🔴"
                 ports_desc = f"Open Ports: {res['open_ports']}" if res['open_ports'] else "Reachability: Active"
                 print(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] #{cycle} {status_icon} [{res['status']}] {self.target_ip} ({self.hostname}) - Latency: {res['latency_ms']}ms | {ports_desc}")
-                
+
                 self.emit_telemetry(res)
                 cycle += 1
                 time.sleep(interval_seconds)
@@ -231,7 +230,7 @@ def main():
     parser.add_argument("--ports", default=None, help="Comma-separated custom TCP ports to probe (e.g. 80,443,22,445)")
 
     args = parser.parse_args()
-    
+
     ports = None
     if args.ports:
         ports = [int(p.strip()) for p in args.ports.split(",") if p.strip().isdigit()]

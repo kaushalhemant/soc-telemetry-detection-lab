@@ -1,25 +1,27 @@
-import time
 import random
 import threading
-from typing import List, Callable, Optional
-from .models import LogEvent, ScenarioType
+import time
+from typing import Callable, List, Optional
+
 from .attack_simulators import (
-    generate_brute_force_scenario,
-    generate_privilege_escalation_scenario,
     generate_anomalous_process_scenario,
-    generate_persistence_scenario,
-    generate_lateral_movement_scenario,
+    generate_baseline_traffic,
+    generate_brute_force_scenario,
     generate_data_exfiltration_scenario,
     generate_defense_evasion_scenario,
-    generate_process_hollowing_scenario,
-    generate_kernel_driver_tampering_scenario,
+    generate_demonstration_dataset,
     generate_kerberoasting_scenario,
+    generate_kernel_driver_tampering_scenario,
+    generate_lateral_movement_scenario,
     generate_lsass_dump_scenario,
-    generate_baseline_traffic,
+    generate_persistence_scenario,
+    generate_privilege_escalation_scenario,
+    generate_process_hollowing_scenario,
     generate_reconnaissance_scenario,
     generate_stealth_evasion_scenario,
-    generate_demonstration_dataset
 )
+from .models import LogEvent, ScenarioType
+
 
 class TelemetryGenerator:
     """

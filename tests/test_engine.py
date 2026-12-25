@@ -1,13 +1,15 @@
 import os
 import sys
+
 import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from generator.models import ScenarioType, TriageStatus
-from generator.log_generator import TelemetryGenerator
 from engine.detection_engine import DetectionEngine
 from engine.exporter import SigmaExporter
+from generator.log_generator import TelemetryGenerator
+from generator.models import ScenarioType, TriageStatus
+
 
 @pytest.fixture
 def engine():
@@ -20,7 +22,7 @@ def test_rules_loading(engine):
 def test_brute_force_detection(engine):
     alerts = []
     engine.register_alert_listener(lambda a: alerts.append(a))
-    
+
     gen = TelemetryGenerator()
     gen.register_listener(engine.process_event)
     gen.trigger_scenario(ScenarioType.BRUTE_FORCE, num_failures=8, include_success=True)
@@ -34,7 +36,7 @@ def test_brute_force_detection(engine):
 def test_privilege_escalation_detection(engine):
     alerts = []
     engine.register_alert_listener(lambda a: alerts.append(a))
-    
+
     gen = TelemetryGenerator()
     gen.register_listener(engine.process_event)
     gen.trigger_scenario(ScenarioType.PRIVILEGE_ESCALATION)
@@ -48,7 +50,7 @@ def test_privilege_escalation_detection(engine):
 def test_anomalous_process_detection(engine):
     alerts = []
     engine.register_alert_listener(lambda a: alerts.append(a))
-    
+
     gen = TelemetryGenerator()
     gen.register_listener(engine.process_event)
     gen.trigger_scenario(ScenarioType.ANOMALOUS_PROCESS)
@@ -62,7 +64,7 @@ def test_anomalous_process_detection(engine):
 def test_persistence_crontab_detection(engine):
     alerts = []
     engine.register_alert_listener(lambda a: alerts.append(a))
-    
+
     gen = TelemetryGenerator()
     gen.register_listener(engine.process_event)
     gen.trigger_scenario(ScenarioType.PERSISTENCE)
@@ -75,7 +77,7 @@ def test_persistence_crontab_detection(engine):
 def test_lateral_movement_detection(engine):
     alerts = []
     engine.register_alert_listener(lambda a: alerts.append(a))
-    
+
     gen = TelemetryGenerator()
     gen.register_listener(engine.process_event)
     gen.trigger_scenario(ScenarioType.LATERAL_MOVEMENT)
@@ -89,7 +91,7 @@ def test_lateral_movement_detection(engine):
 def test_data_exfiltration_detection(engine):
     alerts = []
     engine.register_alert_listener(lambda a: alerts.append(a))
-    
+
     gen = TelemetryGenerator()
     gen.register_listener(engine.process_event)
     gen.trigger_scenario(ScenarioType.DATA_EXFILTRATION)
@@ -103,7 +105,7 @@ def test_data_exfiltration_detection(engine):
 def test_defense_evasion_detection(engine):
     alerts = []
     engine.register_alert_listener(lambda a: alerts.append(a))
-    
+
     gen = TelemetryGenerator()
     gen.register_listener(engine.process_event)
     gen.trigger_scenario(ScenarioType.DEFENSE_EVASION)
@@ -164,7 +166,7 @@ def test_uncommon_lsass_dump_detection(engine):
 def test_baseline_traffic_no_false_positives(engine):
     alerts = []
     engine.register_alert_listener(lambda a: alerts.append(a))
-    
+
     gen = TelemetryGenerator()
     gen.register_listener(engine.process_event)
     gen.trigger_scenario(ScenarioType.NORMAL_BASELINE, count=20)

@@ -1,13 +1,14 @@
 
 import time
-from datetime import datetime, timezone
 from collections import defaultdict
-from typing import List, Callable, Dict, Optional
+from datetime import datetime, timezone
+from typing import Callable, Dict, List, Optional
 
-from generator.models import LogEvent, DetectionAlert
-from .rule_parser import Rule, load_rules_from_directory
+from generator.models import DetectionAlert, LogEvent
+
 from .alert_manager import AlertManager
 from .metrics import MetricsEngine
+from .rule_parser import Rule, load_rules_from_directory
 
 
 class DetectionEngine:

@@ -1,8 +1,8 @@
+import socket
 import struct
 import time
-import socket
-from typing import Dict, Any, Optional
-from generator.models import DetectionAlert
+from typing import Any, Dict, Optional
+
 
 class PcapAnalyzer:
     """
@@ -17,8 +17,6 @@ class PcapAnalyzer:
         Converts a SIGMA rule raw dict into a Wireshark Display Filter string.
         """
         rule_id = rule_raw_dict.get("id", "")
-        detection = rule_raw_dict.get("detection", {})
-        selection = detection.get("selection", {})
 
         filters = []
         if rule_id == "RULE-001":

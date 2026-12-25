@@ -1,26 +1,24 @@
 import os
 import time
-from typing import Dict, Any, List, Optional
 from datetime import datetime, timezone
-import uuid
+from typing import Any, Dict, List, Optional
 
-from generator.models import LogEvent, ScenarioType, LogType
-from generator.attack_simulators import (
-    generate_brute_force_scenario,
-    generate_privilege_escalation_scenario,
-    generate_anomalous_process_scenario,
-    generate_persistence_scenario,
-    generate_lateral_movement_scenario,
-    generate_data_exfiltration_scenario,
-    generate_defense_evasion_scenario,
-    generate_process_hollowing_scenario,
-    generate_kernel_driver_tampering_scenario,
-    generate_kerberoasting_scenario,
-    generate_lsass_dump_scenario,
-    generate_baseline_traffic
-)
 from engine.detection_engine import DetectionEngine
 from engine.metrics import calculate_latency_ms
+from generator.attack_simulators import (
+    generate_anomalous_process_scenario,
+    generate_baseline_traffic,
+    generate_brute_force_scenario,
+    generate_data_exfiltration_scenario,
+    generate_defense_evasion_scenario,
+    generate_kerberoasting_scenario,
+    generate_kernel_driver_tampering_scenario,
+    generate_lateral_movement_scenario,
+    generate_lsass_dump_scenario,
+    generate_persistence_scenario,
+    generate_privilege_escalation_scenario,
+    generate_process_hollowing_scenario,
+)
 
 
 class DetectionValidator:
@@ -62,7 +60,7 @@ class DetectionValidator:
         else:
             r_dir = self.rules_dir or (target_engine.rules_dir if target_engine else None) or default_rules_dir
             test_engine = DetectionEngine(rules_dir=r_dir)
-        
+
         # Define deterministic test scenarios
         test_cases = [
             {

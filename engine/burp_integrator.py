@@ -1,9 +1,11 @@
-import xml.etree.ElementTree as ET
 import base64
-import uuid
 import datetime
-from typing import Dict, Any, List
+import uuid
+import xml.etree.ElementTree as ET
+from typing import Any, Dict, List
+
 from generator.models import LogEvent, LogType
+
 
 class BurpIntegrator:
     """
@@ -19,8 +21,6 @@ class BurpIntegrator:
         """
         rule_id = alert_dict.get("rule_id", "")
         hostname = alert_dict.get("hostname", "target-host")
-        sample_logs = alert_dict.get("sample_raw_logs", [])
-        log_sample = sample_logs[0] if sample_logs else ""
 
         if rule_id == "RULE-003":
             method = "POST"
@@ -56,7 +56,7 @@ class BurpIntegrator:
             ]
 
         raw_repeater_req = f"{method} {path} HTTP/1.1\r\n" + "\r\n".join(headers) + "\r\n\r\n" + body
-        
+
         headers_curl = " ".join([f'-H "{h}"' for h in headers])
         data_curl = f'--data "{body}"' if body else ''
         curl_command = f"curl -X {method} http://{host}{path} {headers_curl} {data_curl}".strip()

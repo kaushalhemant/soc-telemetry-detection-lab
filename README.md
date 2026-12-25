@@ -4,7 +4,8 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688.svg)](https://fastapi.tiangolo.com/)
 [![SIGMA Standard](https://img.shields.io/badge/Rules-SIGMA%20YAML-orange.svg)](https://github.com/SigmaHQ/sigma)
 [![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK%20Mapped-red.svg)](https://attack.mitre.org/)
-[![Tests Passing](https://img.shields.io/badge/Tests-55%20Passed-3fb950.svg)](tests/)
+[![CI](https://github.com/kaushalhemant/soc-telemetry-detection-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/kaushalhemant/soc-telemetry-detection-lab/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-pytest%20suite-3fb950.svg)](tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **Live dashboard:** [soc-telemetry-detection-lab.vercel.app](https://soc-telemetry-detection-lab.vercel.app)
@@ -429,6 +430,15 @@ Five dedicated Windows detection rules in SIGMA YAML format are loaded from `rul
   * **Live Windows Telemetry (`telemetry_source="live"`)**: Genuine endpoint events from Sysmon and psutil. Unlabeled by default (`ground_truth=None`) to preserve forensic authenticity.
   * **Ground-Truth Labeled Data**: Only applied during reproducible test benchmarks; ordinary live events are never artificially assigned attack ground-truth labels.
 * **Lab Scope**: The detection rules operate as deterministic SIGMA pattern matchers over real-time events. They do not constitute an enterprise EDR with heuristic behavioral ML, kernel driver hooks, or memory introspection.
+
+---
+
+## 🧪 Detection Engineering Standards
+
+- **Rule schema, engine limits, and metric definitions:** [docs/DETECTION_ENGINEERING.md](docs/DETECTION_ENGINEERING.md)
+- **Rule version history:** [rules/CHANGELOG.md](rules/CHANGELOG.md)
+- **Automated checks:** CI runs `ruff` and the full `pytest` suite on every push (Python 3.10 and 3.12). Schema regression tests in `tests/test_rules_schema.py` check every rule for unique IDs, required fields, valid severity and status, ATT&CK ID format, and remediation.
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) · **Security reports:** [SECURITY.md](SECURITY.md)
 
 ---
 
