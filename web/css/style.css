@@ -1705,6 +1705,14 @@ body > * { position: relative; z-index: 1; }
   padding: 32px 24px;
 }
 
+/* Modal tab bars wrap instead of clipping on narrow screens */
+.modal-body .view-tab-bar {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  row-gap: 4px;
+  padding: 0 0 8px 0;
+}
+
 /* Subtle pane transitions */
 @keyframes pane-in {
   from { opacity: 0; transform: translateY(4px); }
