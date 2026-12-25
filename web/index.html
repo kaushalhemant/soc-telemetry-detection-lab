@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOC Analyst Workstation | Telemetry &amp; Detection Console</title>
-  <link rel="stylesheet" href="/static/css/style.css?v=1.0.4">
+  <link rel="stylesheet" href="/static/css/style.css?v=1.1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
   <!-- Header Bar -->
   <header class="navbar" role="banner">
     <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="shield-check"></i></span>
       <span class="brand-title">SOC ANALYST WORKSTATION</span>
       <span class="brand-divider">/</span>
       <span class="brand-sub">Detection Engine &amp; Telemetry Console</span>
@@ -26,7 +27,7 @@
       <div class="badge" id="agent-status-badge">Endpoints: <strong id="devices-count-badge">1 Live</strong></div>
       <div class="badge" id="current-client-badge" style="border-color: #388bfd; color: #58a6ff;">This Device: <strong id="my-device-name">Acquiring...</strong></div>
       <div class="badge">Rules: <strong id="rules-count-badge">16 Loaded</strong></div>
-      <button class="btn-sm btn-warning" onclick="openManualModal()" aria-haspopup="dialog">📖 Lab User Manual &amp; Guide</button>
+      <button class="btn-sm btn-warning" onclick="openManualModal()" aria-haspopup="dialog"><i data-lucide="book-open"></i> Lab User Manual &amp; Guide</button>
       <button class="btn-sm btn-primary" id="mode-toggle-btn" onclick="toggleEngineMode()">Mode: Live Production Ingest</button>
       <a class="btn-sm text-link" href="/api/mitre/navigator" target="_blank" rel="noopener noreferrer">ATT&amp;CK Navigator JSON</a>
     </div>
@@ -35,13 +36,13 @@
   <!-- 3 Primary Workflows Navigation Bar -->
   <nav class="view-tab-bar" aria-label="Workstation Primary Workflows">
     <button class="workflow-tab-btn active" id="tab-workflow-test" onclick="switchWorkflow('test')" aria-selected="true" role="tab">
-      🧪 1. Run Detection Test
+      <i data-lucide="flask-conical"></i> 1. Run Detection Test
     </button>
     <button class="workflow-tab-btn" id="tab-workflow-investigate" onclick="switchWorkflow('investigate')" aria-selected="false" role="tab">
-      🔍 2. Investigate Alerts <span class="badge badge-count" id="workflow-alert-count">0</span>
+      <i data-lucide="search"></i> 2. Investigate Alerts <span class="badge badge-count" id="workflow-alert-count">0</span>
     </button>
     <button class="workflow-tab-btn" id="tab-workflow-explore" onclick="switchWorkflow('explore')" aria-selected="false" role="tab">
-      ⚙️ 3. Explore Rules &amp; Integrations
+      <i data-lucide="settings"></i> 3. Explore Rules &amp; Integrations
     </button>
   </nav>
 
@@ -85,7 +86,7 @@
       <div class="val-header">
         <div>
           <div class="val-title" id="demo-card-title" style="color: #58a6ff;">
-            <span>🎯</span> Master Presentation Demonstration (1-Click Workflow)
+            <i data-lucide="target"></i> Master Presentation Demonstration (1-Click Workflow)
           </div>
           <div class="val-subtitle">
             Executes the complete, presentation-ready SOC demonstration: processes 50+ labelled synthetic events across 8 representative scenarios (Brute Force, SUID Priv Esc, Web Shell, DNS Exfil, LSASS Dump, Sub-threshold Logins, Benign Traffic, and Stealth Evasion). Evaluates detections against ground truth, calculates Precision, Recall, FPR, and MTTD, streams live logs, populates alerts, and unlocks full incident investigation and forensic report exports.
@@ -93,16 +94,16 @@
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
           <button class="btn btn-primary" id="btn-run-master-demo" onclick="runMasterDemonstration(this)">
-            ⚡ Run Master Demonstration (50+ Events)
+            <i data-lucide="zap"></i> Run Master Demonstration (50+ Events)
           </button>
           <button class="btn btn-secondary" onclick="downloadDemoReport('markdown')">
-            📄 Export Markdown Report
+            <i data-lucide="file-text"></i> Export Markdown Report
           </button>
           <a class="btn btn-outline" href="/api/demo/report?format=html" target="_blank" rel="noopener noreferrer">
-            🌐 View HTML Report
+            <i data-lucide="globe"></i> View HTML Report
           </a>
           <button class="btn btn-outline" onclick="resetDemoSession()">
-            🔄 Reset Demo Session
+            <i data-lucide="rotate-ccw"></i> Reset Demo Session
           </button>
         </div>
       </div>
@@ -114,7 +115,7 @@
       <div class="val-header">
         <div>
           <div class="val-title" id="val-card-title">
-            <span>🧪</span> Deterministic Detection Validation Suite
+            <i data-lucide="flask-conical"></i> Deterministic Detection Validation Suite
           </div>
           <div class="val-subtitle">
             Executes 13 controlled scenarios (11 attack vectors, sub-threshold brute force, and benign background traffic) with documented expected outcomes. Validates TP, FP, FN, TN, precision, and recall against ground truth without synthetic exaggeration.
@@ -122,7 +123,7 @@
         </div>
         <div>
           <button class="btn btn-primary" id="btn-run-validation" onclick="runDeterministicValidation()">
-            ▶ Run Deterministic Validation Suite (13 Scenarios)
+            <i data-lucide="play"></i> Run Deterministic Validation Suite (13 Scenarios)
           </button>
         </div>
       </div>
@@ -179,7 +180,7 @@
         type="text"
         id="alert-search"
         class="search-input"
-        placeholder="🔍 Search alerts by rule ID, title, MITRE technique, host..."
+        placeholder="Search alerts by rule ID, title, MITRE technique, host..."
         oninput="handleAlertSearch(event)"
         aria-label="Search alerts"
       />
@@ -260,13 +261,13 @@
     <!-- Sub-tab Navigation for Exploration -->
     <nav class="view-tab-bar" style="background-color: #101827; border-bottom: 1px solid var(--border-color);" aria-label="Explore Subtabs">
       <button class="view-tab-btn active" id="subtab-explore-rules" onclick="switchExploreTab('rules')">
-        📜 SIGMA Rules Catalog (<span id="explore-rules-badge">16 Rules</span>)
+        <i data-lucide="scroll-text"></i> SIGMA Rules Catalog (<span id="explore-rules-badge">16 Rules</span>)
       </button>
       <button class="view-tab-btn" id="subtab-explore-tools" onclick="switchExploreTab('tools')">
-        🔌 Tool Integrations (Wireshark &amp; Burp Suite)
+        <i data-lucide="plug"></i> Tool Integrations (Wireshark &amp; Burp Suite)
       </button>
       <button class="view-tab-btn" id="subtab-explore-devices" onclick="switchExploreTab('devices')">
-        📡 Monitored Endpoints &amp; Devices (<span id="explore-devices-badge">1 Active</span>)
+        <i data-lucide="radio-tower"></i> Monitored Endpoints &amp; Devices (<span id="explore-devices-badge">1 Active</span>)
       </button>
     </nav>
 
@@ -274,7 +275,7 @@
     <div id="subpane-explore-rules" class="subpane active">
       <section class="control-panel">
         <span class="toolbar-label">SIGMA Detection Rules Catalog &amp; Exporter:</span>
-        <button class="btn btn-sm btn-primary" onclick="reloadRules(this)">🔄 Hot-Reload Rules from Disk</button>
+        <button class="btn btn-sm btn-primary" onclick="reloadRules(this)"><i data-lucide="refresh-cw"></i> Hot-Reload Rules from Disk</button>
         <span class="text-muted" style="font-size: 11px;">SIGMA YAML definitions compiled to native Python matchers, Splunk SPL, and Elastic KQL.</span>
       </section>
       <div class="rules-grid" id="rules-container">
@@ -293,7 +294,7 @@
         <!-- Burp Suite Proxy Log Importer -->
         <section class="panel">
           <div class="panel-header">
-            <h2>🟠 Burp Suite HTTP History Importer</h2>
+            <h2><i data-lucide="network"></i> Burp Suite HTTP History Importer</h2>
           </div>
           <div class="uncommon-cards-container">
             <div class="apt-card">
@@ -311,7 +312,7 @@
         <!-- Wireshark PCAP & Filter Generator -->
         <section class="panel">
           <div class="panel-header">
-            <h2>🦈 Wireshark PCAP &amp; Filter Generator</h2>
+            <h2><i data-lucide="waves"></i> Wireshark PCAP &amp; Filter Generator</h2>
           </div>
           <div class="uncommon-cards-container">
             <div class="apt-card">
@@ -333,7 +334,7 @@
         <span class="toolbar-label">Autonomous Device Telemetry Network:</span>
         <span class="text-muted" style="font-size: 11px;">Real-time continuous monitoring of active server nodes, python agents, and connected client browsers</span>
         <div style="margin-left: auto; display: flex; gap: 8px;">
-          <button class="btn btn-sm btn-primary" onclick="fetchDevices()">🔄 Refresh Devices</button>
+          <button class="btn btn-sm btn-primary" onclick="fetchDevices()"><i data-lucide="refresh-cw"></i> Refresh Devices</button>
         </div>
       </section>
 
@@ -422,8 +423,8 @@
           <button class="btn btn-sm btn-outline" onclick="setAlertState('CLOSED')">Close Alert</button>
           <button class="btn btn-sm btn-outline" onclick="tuneCurrentAlert()">Tune Rule Threshold</button>
           <button class="btn btn-sm btn-primary" onclick="downloadIncidentReport()">Export Incident Report</button>
-          <button class="btn btn-sm btn-secondary" onclick="downloadPcapCapture()">🦈 Download Wireshark PCAP</button>
-          <button class="btn btn-sm btn-warning" onclick="exportBurpRepeater()">🟠 Burp Repeater &amp; cURL</button>
+          <button class="btn btn-sm btn-secondary" onclick="downloadPcapCapture()"><i data-lucide="download"></i> Download Wireshark PCAP</button>
+          <button class="btn btn-sm btn-warning" onclick="exportBurpRepeater()"><i data-lucide="terminal"></i> Burp Repeater &amp; cURL</button>
         </div>
 
         <div class="section-title">Analyst Notes Log</div>
@@ -436,9 +437,9 @@
 
         <div class="section-title">Tool Integrations &amp; SIGMA Conversions</div>
         <div class="export-box">
-          <div class="export-header">🦈 Wireshark Display Filter</div>
+          <div class="export-header"><i data-lucide="waves"></i> Wireshark Display Filter</div>
           <pre class="code-export" id="modal-wireshark-filter"></pre>
-          <div class="export-header">🟠 Burp Suite Repeater Request / cURL Command</div>
+          <div class="export-header"><i data-lucide="terminal"></i> Burp Suite Repeater Request / cURL Command</div>
           <pre class="code-export" id="modal-burp-request"></pre>
           <div class="export-header">Splunk Search Processing Language (SPL)</div>
           <pre class="code-export" id="modal-splunk-spl"></pre>
@@ -458,16 +459,16 @@
   <div class="modal-overlay" id="manual-modal" onclick="closeManualModalOnOverlay(event)" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title">
     <div class="modal-content" style="width: 820px; max-width: 95vw;">
       <div class="modal-header">
-        <h3 id="manual-modal-title">📖 SOC Telemetry Detection Lab &mdash; User Manual &amp; Architecture Guide</h3>
+        <h3 id="manual-modal-title"><i data-lucide="book-open"></i> SOC Telemetry Detection Lab &mdash; User Manual &amp; Architecture Guide</h3>
         <button class="close-btn" onclick="closeManualModal()" aria-label="Close user manual dialog">&times;</button>
       </div>
       <div class="modal-body">
         <nav class="view-tab-bar" style="background: transparent; padding: 0; border-bottom: 1px solid var(--border-color);" aria-label="Manual Sections">
-          <button class="view-tab-btn active" id="mtab-quickstart" onclick="switchManualTab('quickstart')">🚀 1. Quickstart Guide</button>
-          <button class="view-tab-btn" id="mtab-threats" onclick="switchManualTab('threats')">🛡️ 2. Threat Simulators</button>
-          <button class="view-tab-btn" id="mtab-triage" onclick="switchManualTab('triage')">🔍 3. Incident Triage &amp; Reports</button>
-          <button class="view-tab-btn" id="mtab-tools" onclick="switchManualTab('tools')">🔌 4. Wireshark &amp; Burp Integration</button>
-          <button class="view-tab-btn" id="mtab-agent" onclick="switchManualTab('agent')">💻 5. Production Agent Ingest</button>
+          <button class="view-tab-btn active" id="mtab-quickstart" onclick="switchManualTab('quickstart')"><i data-lucide="rocket"></i> 1. Quickstart Guide</button>
+          <button class="view-tab-btn" id="mtab-threats" onclick="switchManualTab('threats')"><i data-lucide="shield"></i> 2. Threat Simulators</button>
+          <button class="view-tab-btn" id="mtab-triage" onclick="switchManualTab('triage')"><i data-lucide="search"></i> 3. Incident Triage &amp; Reports</button>
+          <button class="view-tab-btn" id="mtab-tools" onclick="switchManualTab('tools')"><i data-lucide="plug"></i> 4. Wireshark &amp; Burp Integration</button>
+          <button class="view-tab-btn" id="mtab-agent" onclick="switchManualTab('agent')"><i data-lucide="laptop"></i> 5. Production Agent Ingest</button>
         </nav>
 
         <!-- Tab 1: Quickstart -->
@@ -540,9 +541,9 @@
         <div class="view-pane" id="mpane-tools" style="padding-top: 12px; gap: 10px;">
           <div class="section-title">Forensic Integration Suite</div>
           <div style="font-size: 12px; color: var(--text-main); line-height: 1.5;">
-            <p><strong>🦈 Genuine Wireshark PCAP Generator:</strong> Click <em>"Download Wireshark PCAP"</em> inside any network alert modal to generate and download a valid binary <code>.pcap</code> file (pcap format v2.4) containing synthesized network packet headers for Wireshark analysis.</p>
+            <p><strong><i data-lucide="waves"></i> Genuine Wireshark PCAP Generator:</strong> Click <em>"Download Wireshark PCAP"</em> inside any network alert modal to generate and download a valid binary <code>.pcap</code> file (pcap format v2.4) containing synthesized network packet headers for Wireshark analysis.</p>
             <br/>
-            <p><strong>🟠 Burp Suite Proxy Importer &amp; Repeater:</strong> Paste Burp Suite HTTP proxy history XML items into the <em>Tool Integrations</em> tab to parse web requests directly into the detection stream, or export raw HTTP requests formatted for Burp Repeater / cURL.</p>
+            <p><strong><i data-lucide="network"></i> Burp Suite Proxy Importer &amp; Repeater:</strong> Paste Burp Suite HTTP proxy history XML items into the <em>Tool Integrations</em> tab to parse web requests directly into the detection stream, or export raw HTTP requests formatted for Burp Repeater / cURL.</p>
           </div>
         </div>
 
@@ -561,6 +562,8 @@
     </div>
   </div>
 
-  <script src="/static/js/app.js?v=1.0.4"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/static/js/app.js?v=1.1.0"></script>
+  <script>if (window.lucide) lucide.createIcons();</script>
 </body>
 </html>
