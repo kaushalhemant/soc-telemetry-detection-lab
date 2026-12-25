@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOC Analyst Workstation | Telemetry &amp; Detection Console</title>
-  <link rel="stylesheet" href="/static/css/style.css?v=1.2.4">
+  <link rel="stylesheet" href="/static/css/style.css?v=1.2.6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -49,6 +49,29 @@
   <!-- Action Status Feedback Banner -->
   <div id="action-status-banner" class="action-status-banner" role="status" aria-live="polite"></div>
 
+  <!-- Plain-language Start Here strip -->
+  <section id="start-here" class="start-here" aria-label="Start here">
+    <div class="start-here-head">
+      <span class="start-here-kicker">New here?</span>
+      <span class="start-here-title">Follow these three steps.</span>
+    </div>
+    <div class="start-here-steps">
+      <button type="button" class="start-step" onclick="switchWorkflow('test')">
+        <span class="start-num">1</span>
+        <span><strong>Run a test</strong><small>Use the 1-click demo below. It fills the screen with sample alerts.</small></span>
+      </button>
+      <button type="button" class="start-step" onclick="switchWorkflow('investigate')">
+        <span class="start-num">2</span>
+        <span><strong>Open an alert</strong><small>Click an alert in the list to read the log evidence and add notes.</small></span>
+      </button>
+      <button type="button" class="start-step" onclick="openManualModal()">
+        <span class="start-num">3</span>
+        <span><strong>Read the guide</strong><small>Short explanations of every word and button on this screen.</small></span>
+      </button>
+    </div>
+    <button type="button" class="start-close" onclick="dismissStartHere()" aria-label="Hide start here strip" title="Hide this help">&times;</button>
+  </section>
+
   <!-- Unified Telemetry & Performance Metrics Bar -->
   <section class="metrics-bar" aria-label="Detection Performance Metrics">
     <div class="metric-item">
@@ -57,22 +80,22 @@
     </div>
     <div class="metric-divider"></div>
     <div class="metric-item">
-      <span class="metric-label">Precision <span class="metric-info-icon" title="TP / (TP + FP). Requires validated ground-truth events. Never displays 100% when there are no validated observations.">ⓘ</span></span>
+      <span class="metric-label">Precision <span class="metric-info-icon" title="Of all alerts raised, how many were real attacks. TP / (TP + FP). Needs validated ground-truth events.">ⓘ</span></span>
       <span class="metric-val text-green" id="metric-precision">N/A &mdash; insufficient data</span>
     </div>
     <div class="metric-divider"></div>
     <div class="metric-item">
-      <span class="metric-label">Recall <span class="metric-info-icon" title="TP / (TP + FN). Requires validated ground-truth events.">ⓘ</span></span>
+      <span class="metric-label">Recall <span class="metric-info-icon" title="Of all real attacks, how many were caught. TP / (TP + FN). Needs validated ground-truth events.">ⓘ</span></span>
       <span class="metric-val text-green" id="metric-recall">N/A &mdash; insufficient data</span>
     </div>
     <div class="metric-divider"></div>
     <div class="metric-item">
-      <span class="metric-label">False Positive Rate <span class="metric-info-icon" title="FP / (FP + TN). Requires validated benign baseline events.">ⓘ</span></span>
+      <span class="metric-label">False Positive Rate <span class="metric-info-icon" title="How often normal events were flagged as attacks. FP / (FP + TN). Needs validated normal events.">ⓘ</span></span>
       <span class="metric-val text-muted" id="metric-fpr">N/A &mdash; insufficient data</span>
     </div>
     <div class="metric-divider"></div>
     <div class="metric-item">
-      <span class="metric-label">MTTD <span class="metric-info-icon" title="Mean Time to Detect (alert timestamp - event timestamp). Calculated only from valid chronological event/alert pairs.">ⓘ</span></span>
+      <span class="metric-label">MTTD <span class="metric-info-icon" title="Mean time to detect. Average delay between an event and its alert. Uses valid event and alert pairs only.">ⓘ</span></span>
       <span class="metric-val" id="metric-mttd">N/A &mdash; insufficient data</span>
     </div>
   </section>
@@ -86,15 +109,15 @@
       <div class="val-header">
         <div>
           <div class="val-title" id="demo-card-title">
-            <i data-lucide="target"></i> Master Presentation Demonstration (1-Click Workflow)
+            <i data-lucide="target"></i> Run the Full Demo (1 Click)
           </div>
           <div class="val-subtitle">
-            Executes the complete, presentation-ready SOC demonstration: processes 50+ labelled synthetic events across 8 representative scenarios (Brute Force, SUID Priv Esc, Web Shell, DNS Exfil, LSASS Dump, Sub-threshold Logins, Benign Traffic, and Stealth Evasion). Evaluates detections against ground truth, calculates Precision, Recall, FPR, and MTTD, streams live logs, populates alerts, and unlocks full incident investigation and forensic report exports.
+            Runs 50+ sample events across 8 scenarios (brute force, privilege escalation, web shell, DNS exfiltration, LSASS dump, low-rate logins, normal traffic, stealth evasion). It fills the alert list and updates the scores so you can try the whole workflow in one click.
           </div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
           <button class="btn btn-primary" id="btn-run-master-demo" onclick="runMasterDemonstration(this)">
-            <i data-lucide="zap"></i> Run Master Demonstration (50+ Events)
+            <i data-lucide="zap"></i> Run Full Demo (50+ events)
           </button>
           <button class="btn btn-secondary" onclick="downloadDemoReport('markdown')">
             <i data-lucide="file-text"></i> Export Markdown Report
@@ -115,15 +138,15 @@
       <div class="val-header">
         <div>
           <div class="val-title" id="val-card-title">
-            <i data-lucide="flask-conical"></i> Deterministic Detection Validation Suite
+            <i data-lucide="flask-conical"></i> Run the 13-Scenario Test Suite
           </div>
           <div class="val-subtitle">
-            Executes 13 controlled scenarios (11 attack vectors, sub-threshold brute force, and benign background traffic) with documented expected outcomes. Validates TP, FP, FN, TN, precision, and recall against ground truth without synthetic exaggeration.
+            Runs 13 fixed test cases (11 attacks plus normal traffic). Each case has a known correct answer, so you can see how many alerts were right and how many were missed or false.
           </div>
         </div>
         <div>
           <button class="btn btn-primary" id="btn-run-validation" onclick="runDeterministicValidation()">
-            <i data-lucide="play"></i> Run Deterministic Validation Suite (13 Scenarios)
+            <i data-lucide="play"></i> Run Test Suite (13 scenarios)
           </button>
         </div>
       </div>
@@ -132,7 +155,7 @@
 
     <!-- Threat Scenario Toolbars -->
     <section class="control-panel" aria-label="Standard Threat Vector Simulators">
-      <span class="toolbar-label">Standard Threat Vectors:</span>
+      <span class="toolbar-label">Try one attack:</span>
       <div class="button-group">
         <button class="btn btn-secondary" id="btn-sim-brute_force" onclick="triggerScenario('brute_force')">SSH Brute Force</button>
         <button class="btn btn-secondary" id="btn-sim-privilege_escalation" onclick="triggerScenario('privilege_escalation')">Privilege Escalation</button>
@@ -141,12 +164,12 @@
         <button class="btn btn-secondary" id="btn-sim-lateral_movement" onclick="triggerScenario('lateral_movement')">WinRM / Lateral Move</button>
         <button class="btn btn-secondary" id="btn-sim-data_exfiltration" onclick="triggerScenario('data_exfiltration')">DNS Exfiltration</button>
         <button class="btn btn-secondary" id="btn-sim-defense_evasion" onclick="triggerScenario('defense_evasion')">Log Clearing Evasion</button>
-        <button class="btn btn-outline" onclick="clearAlerts()">Clear Alerts &amp; Reset Engine</button>
+        <button class="btn btn-outline" onclick="clearAlerts()">Clear alerts</button>
       </div>
     </section>
 
     <section class="control-panel uncommon-panel" aria-label="Uncommon APT Threat Simulators">
-      <span class="toolbar-label">Uncommon APT Vectors:</span>
+      <span class="toolbar-label">Advanced attacks:</span>
       <div class="button-group">
         <button class="btn btn-warning" id="btn-sim-process_hollowing" onclick="triggerScenario('process_hollowing')">Process Hollowing (T1055.012)</button>
         <button class="btn btn-warning" id="btn-sim-kernel_driver_tampering" onclick="triggerScenario('kernel_driver_tampering')">BYOVD Kernel Tampering (T1068)</button>
@@ -396,7 +419,7 @@
             <span class="cell-val" id="modal-ground-truth-badge"><span class="tag tag-tp">MALICIOUS</span></span>
           </div>
           <div class="detail-cell">
-            <span class="cell-label">Validation Efficacy</span>
+            <span class="cell-label">Result</span>
             <span class="cell-val" id="modal-classification-badge"><span class="tag tag-tp">TRUE POSITIVE</span></span>
           </div>
           <div class="detail-cell">
@@ -405,7 +428,7 @@
           </div>
         </div>
 
-        <div class="section-title">Detection Rule Trigger Rationale</div>
+        <div class="section-title">Why this alert fired</div>
         <div id="modal-trigger-rationale" style="font-family: var(--font-mono); font-size: 11px; background: #0d0d0d; padding: 10px; border-radius: 4px; border: 1px solid var(--border-color); color: #78a9ff; line-height: 1.4;">Rule matched telemetry pattern.</div>
 
         <div class="section-title" style="margin-top: 6px;">Forensic Confidence Assessment</div>
@@ -413,10 +436,10 @@
 
         <div id="modal-sysmon-forensics" class="sysmon-evidence-card" style="display: none;"></div>
 
-        <div class="section-title">Triggering Telemetry Log Evidence</div>
+        <div class="section-title">Log evidence</div>
         <pre class="log-code-box" id="modal-raw-logs"></pre>
 
-        <div class="section-title">Analyst Triage &amp; Tool Integration Actions</div>
+        <div class="section-title">Actions</div>
         <div class="triage-actions-bar">
           <button class="btn btn-sm btn-primary" onclick="setAlertState('INVESTIGATING')">Mark Investigating</button>
           <button class="btn btn-sm btn-warning" onclick="setAlertState('ESCALATED')">Escalate Incident</button>
@@ -427,7 +450,7 @@
           <button class="btn btn-sm btn-warning" onclick="exportBurpRepeater()"><i data-lucide="terminal"></i> Burp Repeater &amp; cURL</button>
         </div>
 
-        <div class="section-title">Analyst Notes Log</div>
+        <div class="section-title">Analyst notes</div>
         <div class="notes-log-box" id="modal-notes-log">No analyst notes recorded yet.</div>
 
         <div class="note-input-row">
@@ -435,7 +458,7 @@
           <button class="btn btn-sm btn-primary" onclick="addAnalystNote()">Add Note</button>
         </div>
 
-        <div class="section-title">Tool Integrations &amp; SIGMA Conversions</div>
+        <div class="section-title">Copy-ready queries for other tools</div>
         <div class="export-box">
           <div class="export-header"><i data-lucide="waves"></i> Wireshark Display Filter</div>
           <pre class="code-export" id="modal-wireshark-filter"></pre>
@@ -447,7 +470,7 @@
           <pre class="code-export" id="modal-elastic-kql"></pre>
         </div>
 
-        <div class="section-title">Recommended Incident Response Actions</div>
+        <div class="section-title">What to do next</div>
         <div class="remediation-box" id="modal-remediation-steps"></div>
       </div>
     </div>
@@ -492,6 +515,19 @@
               <strong style="color: #f1c21b;">Workflow 3: Explore Rules &amp; Integrations</strong><br/>
               <span style="color: var(--text-muted);">Review SIGMA rule definitions, hot-reload rules from disk, inspect connected endpoint agents, or paste Burp Suite XML proxy logs.</span>
             </div>
+          </div>
+
+          <div class="section-title">Words used on this screen</div>
+          <div class="glossary-grid">
+            <div><strong>Alert</strong><span>A warning raised when a rule matches an event.</span></div>
+            <div><strong>Rule</strong><span>A saved pattern (SIGMA YAML) that looks for one type of attack.</span></div>
+            <div><strong>Telemetry</strong><span>Raw log lines from a host, network or browser.</span></div>
+            <div><strong>Severity</strong><span>How serious an alert is: Critical, High, Medium or Low.</span></div>
+            <div><strong>MITRE ATT&amp;CK</strong><span>A public list of attacker methods, each with an ID such as T1110.001.</span></div>
+            <div><strong>True / False positive</strong><span>A real attack caught by the rule, or a normal event flagged by mistake.</span></div>
+            <div><strong>Simulated vs Live</strong><span>Simulated = test data from this app. Live = real events sent by an endpoint.</span></div>
+            <div><strong>PCAP</strong><span>A packet capture file you can open in Wireshark.</span></div>
+            <div><strong>Burp Suite</strong><span>A tool for testing web traffic. You can paste its log here.</span></div>
           </div>
         </div>
 
@@ -563,7 +599,7 @@
   </div>
 
   <script src="/static/vendor/lucide.min.js?v=0.468.0"></script>
-  <script src="/static/js/app.js?v=1.1.0"></script>
+  <script src="/static/js/app.js?v=1.1.1"></script>
   <script>if (window.lucide) lucide.createIcons();</script>
 </body>
 </html>

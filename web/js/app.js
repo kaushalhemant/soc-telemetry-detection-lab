@@ -46,6 +46,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!localStorage.getItem("soc_manual_visited")) {
     setTimeout(openManualModal, 500);
   }
+
+  // Hide the Start Here strip if the user closed it before
+  if (localStorage.getItem("soc_start_dismissed") === "true") {
+    const strip = document.getElementById("start-here");
+    if (strip) strip.hidden = true;
+  }
 });
 
 /* ==========================================================================
@@ -659,7 +665,7 @@ async function runMasterDemonstration(btn) {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.innerHTML = originalText || `⚡ Run Master Demonstration (50+ Events)`;
+      btn.innerHTML = originalText || `Run Full Demo (50+ events)`;
     }
   }
 }
@@ -828,7 +834,7 @@ async function runDeterministicValidation() {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.innerHTML = `⚡ Run Deterministic Test Suite`;
+      btn.innerHTML = `Run Test Suite (13 scenarios)`;
     }
   }
 }
@@ -1421,8 +1427,15 @@ function closeModal(event) {
 
 function openManualModal() {
   localStorage.setItem("soc_manual_visited", "true");
+  switchManualTab("quickstart");
   const modal = document.getElementById("manual-modal");
   if (modal) modal.classList.add("active");
+}
+
+function dismissStartHere() {
+  localStorage.setItem("soc_start_dismissed", "true");
+  const strip = document.getElementById("start-here");
+  if (strip) strip.hidden = true;
 }
 
 function closeManualModal() {
