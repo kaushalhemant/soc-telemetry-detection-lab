@@ -316,7 +316,9 @@ class EndpointCollectorAgent:
             # 2. Collect Sysmon events if on Windows
             sysmon_events = []
             pending_ckpt = 0
-            if self.sysmon_reader and sys.platform == "win32":
+            # Read Sysmon events whenever a reader is attached. The reader is only
+            # created on Windows (or injected in tests), so this works on every OS.
+            if self.sysmon_reader:
                 try:
                     sysmon_events, pending_ckpt = self.sysmon_reader.read_events(limit=self.batch_size)
                 except Exception as e:
